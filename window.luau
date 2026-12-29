@@ -239,14 +239,11 @@ local function on_activate(action: string, value: string, cx: WindowCx)
 	schedule_refresh(0)
 end
 
--- Icon-rail sheet: shrinks the sidebar to 44px showing only the folder icons
--- of each group; hovering expands it over the content without reflowing the
--- terminal (--vt-room stays 44px). `!important` beats Tern's own sidebar
--- width rules.
+-- Keep a 44px icon rail at rest. On hover, restore the native sidebar
+-- layout so the terminal's frame moves with it instead of showing through.
 local RAIL_CSS = table.concat({
-	"html.tabs-v { --vt-room: 44px !important; }",
-	"html.tabs-v #sidebar { width: 44px !important; overflow: hidden !important; padding-left: 0 !important; padding-right: 0 !important; transition: width .2s ease; }",
-	"html.tabs-v #sidebar:hover { width: var(--vt-w) !important; overflow: visible !important; background: var(--bg-2) !important; box-shadow: 0 0 0 .5px var(--l1), 18px 0 48px -16px rgb(0 0 0 / 30%) !important; }",
+	"html.tabs-v:has(#sidebar:not(:hover)) { --vt-room: 44px !important; }",
+	"html.tabs-v #sidebar:not(:hover) { width: 44px !important; overflow: hidden !important; padding-left: 0 !important; padding-right: 0 !important; }",
 	"html.tabs-v #sidebar:not(:hover) > .tn-vt-find { display: none !important; }",
 	"html.tabs-v #sidebar:not(:hover) > .tn-vt-grip { display: none !important; }",
 	"html.tabs-v #sidebar:not(:hover) .ft-body,",
