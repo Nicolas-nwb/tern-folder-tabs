@@ -10,7 +10,7 @@ local children: { [string]: { string } } = {}
 local classes: { [string]: string } = {}
 local texts: { [string]: string } = {}
 local icons: { [string]: string } = {}
-local bound: { [string]: boolean } = {}
+local bound: { [string]: { [string]: boolean } } = {}
 local actions: { [string]: { act: string, value: string } } = {}
 local desired: { [string]: boolean } = {}
 
@@ -87,7 +87,20 @@ type NodeSpec = {
 	text: string?,
 	icon: string?,
 	action: { act: string, value: string }?,
+	middle_close: boolean?,
 }
+
+local function bind_event(ui: any, key: string, name: string)
+	local events = bound[key]
+	if not events then
+		events = {}
+		bound[key] = events
+	end
+	if not events[name] then
+		events[name] = true
+		ui.bind(key, name)
+	end
+end
 
 local function apply_classes(ui: any, key: string, class: string?)
 	local value = class or ""
@@ -163,6 +176,7 @@ local function render(ui: any, model: any)
 					tag = "div",
 					class = if tab.active then "ft-row on" else "ft-row",
 					action = { act = "focus", value = tostring(tab.pane or "") },
+					middle_close = true,
 				})
 				local progIcon = icon_for_program(tab.program)
 				if progIcon then
@@ -218,9 +232,9 @@ local function render(ui: any, model: any)
 		apply_icon(ui, key, spec.icon)
 		if spec.action then
 			actions[key] = spec.action
-			if not bound[key] then
-				bound[key] = true
-				ui.bind(key, "click")
+			bind_event(ui, key, "click")
+			if spec.middle_close then
+				bind_event(ui, key, "pointerup")
 			end
 		else
 			actions[key] = nil
@@ -286,12 +300,21 @@ return {
 		render(ui, model)
 	end,
 	event = function(ui: any, ev: any)
-		if ev.ev ~= "click" then
+		if ev.ev == "click" then
+			if ev.button == "middle" then
+				return
+			end
+			local action = actions[ev.key]
+			if action then
+				ui.send(ev.key, action.act, action.value)
+			end
 			return
 		end
-		local action = actions[ev.key]
-		if action then
-			ui.send(ev.key, action.act, action.value)
+		if ev.ev == "pointerup" and ev.button == "middle" then
+			local action = actions[ev.key]
+			if action and action.act == "focus" then
+				ui.send(ev.key, "close", action.value)
+			end
 		end
 	end,
 	unmount = function(_ui: any)

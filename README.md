@@ -4,7 +4,7 @@
 
 Tern is fast, but when a dozen conversations and terminals pile up in the sidebar, finding the right one becomes a chore. Folder Tabs replaces the flat tab list with a clean, project-grouped sidebar that groups every tab by its working folder, shows what each agent is doing at a glance, and folds out of your way when you need space.
 
-Read-only by design: it never creates sessions, never moves panes, never touches your shell.
+It never creates sessions, never moves panes, never touches your shell; the only mutation is closing a tab when its row is middle-clicked.
 
 <p align="center">
   <img src="docs/sidebar.png" alt="Folder Tabs sidebar: tabs grouped by project folder with live activity lines" width="340">
@@ -21,6 +21,7 @@ Read-only by design: it never creates sessions, never moves panes, never touches
 - **Pin to icon rail.** Click the pin button and the sidebar folds down to a 44 px rail showing folder icons and a glyph for each tab (the first character of its title, usually an emoji). Hover it and it expands smoothly over the terminal, without pushing your content around. Click the pin again to go back to a full sidebar.
 - **Fixed or resizable.** Prefer a permanent sidebar? Leave the rail off and drag the right edge to any width. Your width is remembered.
 - **Click to focus.** Click a tab in the sidebar to switch to its session and focus the right pane.
+- **Middle-click to close.** Middle-click a tab in the sidebar to close its tab.
 - **Theme-aware.** Uses Tern's own colour variables, so it blends with every theme, light or dark.
 - **Zero dependencies.** A handful of Luau and CSS files. Nothing to compile, nothing to install.
 
@@ -52,7 +53,7 @@ The plugin is enabled as soon as it is installed; the sidebar switches to the gr
 ## Usage
 
 1. Open the sidebar with vertical tabs (Tern's default side tabs layout). Folder Tabs takes over the tab list automatically.
-2. Click a tab to focus it. Click a folder header to collapse or expand it.
+2. Click a tab to focus it, or middle-click a tab to close it. Click a folder header to collapse or expand it.
 3. Click the pin button at the top of the sidebar to toggle the icon rail.
 
 ### Commands
@@ -70,7 +71,7 @@ Two palette commands are also available:
 
 ## How it works
 
-Folder Tabs mounts a read-only panel into Tern's `sidebar.panel` slot and hides the native vertical tab list with a small stylesheet. The window entry listens to Tern's tab, pane, directory, title and agent events, coalesces them into a single model update every 50 ms, and hands the grouped list to the panel renderer. Focus actions are routed back to the window entry, which switches the session if needed and focuses the target pane. The icon rail is a dynamic stylesheet toggled at runtime, which is why the fixed sidebar stays exactly as wide as you set it until you pin it.
+Folder Tabs mounts a panel into Tern's `sidebar.panel` slot and hides the native vertical tab list with a small stylesheet. The window entry listens to Tern's tab, pane, directory, title and agent events, coalesces them into a single model update every 50 ms, and hands the grouped list to the panel renderer. Focus and close actions are routed back to the window entry, which switches the session if needed, focuses the target pane, and closes the active tab with Tern's `close_tab` command. The icon rail is a dynamic stylesheet toggled at runtime, which is why the fixed sidebar stays exactly as wide as you set it until you pin it.
 
 ## Compatibility
 

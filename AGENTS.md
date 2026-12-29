@@ -2,13 +2,13 @@
 
 ## Project Overview
 
-`folder-tabs` is a Tern (macOS terminal) Lua/Luau plugin. It replaces the native vertical tab list with a custom `sidebar.panel` mount that groups tabs automatically by working folder (`cwd`), shows per-tab activity (OSC 7501 agent state), supports collapsing groups, and offers an optional icon-rail mode that collapses the sidebar to 44 px and expands on hover. It is read-only: it never creates or moves Tern sessions or panes.
+`folder-tabs` is a Tern (macOS terminal) Lua/Luau plugin. It replaces the native vertical tab list with a custom `sidebar.panel` mount that groups tabs automatically by working folder (`cwd`), shows per-tab activity (OSC 7501 agent state), supports collapsing groups, and offers an optional icon-rail mode that collapses the sidebar to 44 px and expands on hover. It never creates or moves Tern sessions or panes; the only mutation is closing a tab when its row is middle-clicked.
 
 ## Architecture & Data Flow
 
 - `window.luau` (window-scope entry, `--!strict`): runs at plugin load, builds the model in `build_model(cx)` from `cx.session:tabs()` and `cx.agents:list()`, mounts the panel via `tern.ui.mount("folders", { ui = "panel", slot = "sidebar.panel", model, event, closed })`, refreshes with a coalesced 50 ms timer triggered by `tern.on` events (`tab_created`, `tab_closed`, `pane_created`, `pane_closed`, `cwd`, `title`, `focus`, `session_ended`, `agent_state`, `command_started`, `command_finished`, `window_start`), and registers palette commands.
-- `ui.luau` (PaneUI bundle, `--!strict`): renders the grouped panel from the model and patches keyed nodes in place. Clicks send actions back to the window entry: `focus` (pane id), `toggle` (cwd of a group), `rail` (toggle icon rail).
-- Activation: `focus_pane` switches session (`cx.sessions:switch`) if needed and focuses the pane (`cx.layout:focus`).
+- `ui.luau` (PaneUI bundle, `--!strict`): renders the grouped panel from the model and patches keyed nodes in place. Clicks send actions back to the window entry: `focus` (pane id), `close` (middle-click on a tab row), `toggle` (cwd of a group), `rail` (toggle icon rail).
+- Activation: `focus_pane` switches session (`cx.sessions:switch`) if needed and focuses the pane (`cx.layout:focus`). Middle-click close mirrors that targeting, then runs the built-in `close_tab` command so multi-pane tabs close as a whole.
 - CSS: `hide-native.css` (global manifest sheet) hides `#sidebar .tn-vt`, orders the plugin mount first and widens the native resize grip. `panel.css` is scoped to the panel (`:scope`). Dynamic global sheets are installed with `tern.css(id, css)`: `"rail"` holds `RAIL_CSS` or `""`, `"native-toggle"` holds override rules or `""`.
 - Model shape: `{ groups = [...], hidden = bool, rail = bool }`; each group is `{ key = "g" .. hash(cwd), cwd, label = basename(cwd), collapsed, count, tabs }`; each tab is `{ key = "t" .. tab.id, id, pane (string), title, glyph (first grapheme), activity, active, busy, session_current, program }`.
 
@@ -57,8 +57,8 @@ There is no build step, no package manager and no formatter/linter configuration
 - Forward declarations for mutually referenced functions (e.g. `local toggle_rail: () -> ()`, `schedule_refresh`).
 - Refresh coalescing: never call `tern.ui.update` directly from events; use `schedule_refresh(delay)` (50 ms), and skip identical models via `tern.json.encode` comparison (`last_model`).
 - Panel keys are short hashes (`hash` FNV-1a, `"g" .. hash(cwd)`, `"t" .. tab.id`) so UI node keys stay short.
-- Event protocol between `ui.luau` and `window.luau`: action strings `focus`, `toggle`, `rail`, passed through `on_activate(action, value, cx)`. Guard re-entrancy (`focusing`).
-- Read-only guarantee: no session creation, no pane moves; only `cx.sessions:switch` and `cx.layout:focus`.
+- Event protocol between `ui.luau` and `window.luau`: action strings `focus`, `close`, `toggle`, `rail`, passed through `on_activate(action, value, cx)`. Guard re-entrancy (`focusing`).
+- Mutation guarantee: no session creation, no pane moves; only `cx.sessions:switch`, `cx.layout:focus`, and closing a tab through `cx:command("close_tab")` on middle-click.
 - Activity text comes from `cx.agents:list()`: show only `working` (`last_message` or `"Working…"`) and `waiting_input` (`last_message` or `"Waiting on you"`); never display `idle` or `exited`.
 - Icons: `PROGRAM_ICONS` maps recognised app names only; shells and unknown programs get no icon (no terminal glyph). `ui.icon` faults on unknown icon names, so only Tern icon names are allowed. Group headers use `folder-open`/`folder`; the rail pin uses `pin`.
 - CSS uses Tern variables (`--t1`..`--t4`, `--fill-2`, `--fill-3`, `--row-cur`, `--accent`, `--bg-2`, `--l1`, `--vt-w`, `--vt-room`).
@@ -85,7 +85,7 @@ There is no build step, no package manager and no formatter/linter configuration
 ## Testing & QA
 
 - Only automated artifact is `tests/smoke.txt`, run via `tern plugin test .`. It is an action-only scenario (mount, fold/unfold first header, click first tab row, toggle native list twice) with no explicit assertions; it fails if a selector or step errors.
-- Not covered: grouping labels/counts, rail command and hover expansion, multi-session switching, `focus_pane` error path, agent activity states, `first_glyph`/`basename`/`hash` edge cases. No unit-test harness exists for Luau logic.
+- Not covered: grouping labels/counts, rail command and hover expansion, multi-session switching, middle-click close, `focus_pane` error path, agent activity states, `first_glyph`/`basename`/`hash` edge cases. No unit-test harness exists for Luau logic.
 - Live verification against the running Tern window:
 
 ```bash

@@ -1,8 +1,9 @@
 --!strict
--- folder-tabs, window half: mounts a read-only sidebar panel that groups every
--- tab of the window by its working folder. Clicking a row switches to the
--- tab's session (when needed) and focuses its pane. A palette command toggles
--- the native tab list back on if the panel ever gets in the way.
+-- folder-tabs, window half: mounts a sidebar panel that groups every tab of the
+-- window by its working folder. Clicking a row switches to the tab's session
+-- (when needed) and focuses its pane; middle-clicking a row closes its tab.
+-- A palette command toggles the native tab list back on if the panel ever gets
+-- in the way.
 
 local PANEL_ID = "folders"
 local REFRESH_MS = 50
@@ -188,6 +189,26 @@ local function focus_pane(cx: WindowCx, pane: number)
 	cx.layout:focus(pane)
 end
 
+-- Focus the tab holding pane, then close the active tab so multi-pane tabs go
+-- away as a whole, matching the native tab list's close_tab command.
+local function close_tab(cx: WindowCx, pane: number)
+	local target = nil
+	for _, tab in cx.session:tabs() do
+		if tab.pane == pane then
+			target = tab
+			break
+		end
+	end
+	if not target then
+		return
+	end
+	if target.session ~= current_session_id(cx) then
+		cx.sessions:switch(target.session)
+	end
+	cx.layout:focus(pane)
+	cx:command("close_tab")
+end
+
 local toggle_rail: () -> ()
 
 local function on_activate(action: string, value: string, cx: WindowCx)
@@ -201,18 +222,19 @@ local function on_activate(action: string, value: string, cx: WindowCx)
 		schedule_refresh(0)
 		return
 	end
-	if action ~= "focus" or focusing then
+	if (action ~= "focus" and action ~= "close") or focusing then
 		return
 	end
 	local pane = tonumber(value)
 	if not pane then
 		return
 	end
+	local run: (WindowCx, number) -> () = if action == "close" then close_tab else focus_pane
 	focusing = true
-	local ok, err = pcall(focus_pane, cx, pane)
+	local ok, err = pcall(run, cx, pane)
 	focusing = false
 	if not ok then
-		tern.log.warn("folder-tabs focus failed: " .. tostring(err))
+		tern.log.warn("folder-tabs " .. action .. " failed: " .. tostring(err))
 	end
 	schedule_refresh(0)
 end
