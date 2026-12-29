@@ -1,0 +1,12 @@
+schema = 1
+id = "folder-tabs"
+name = "Folder Tabs"
+version = "0.1.0"
+description = "Read-only sidebar grouping tabs by working folder."
+icon = "folder"
+window = "window.luau"
+styles = ["hide-native.css"]
+
+[ui.panel]
+entry = "ui.luau"
+styles = ["panel.css"]

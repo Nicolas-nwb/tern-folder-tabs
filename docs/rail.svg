@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 230 460" width="230" height="460" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <clipPath id="card"><rect x="10" y="10" width="210" height="440" rx="12"/></clipPath>
+
+    <symbol id="i-folder-open" viewBox="0 0 16 16">
+      <path d="M1.8 12V3.8c0-.6.5-1.1 1.1-1.1h3l1.4 1.5h5.2c.6 0 1.1.5 1.1 1.1V7" fill="none" stroke="#3a3a3c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M2.3 12.6l1.5-4.4c.1-.4.5-.7.9-.7h8.6c.5 0 .9.5.7 1l-1.3 3.5c-.2.4-.5.6-.9.6H2.8c-.4 0-.6-.4-.5-1z" fill="#f2f2f5" stroke="#3a3a3c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-folder" viewBox="0 0 16 16">
+      <path d="M2 12.2V4.2c0-.6.5-1.1 1.1-1.1h3.1l1.4 1.5h4.9c.6 0 1.1.5 1.1 1.1v6.5c0 .6-.5 1.1-1.1 1.1H3.1c-.6 0-1.1-.5-1.1-1.1z" fill="none" stroke="#3a3a3c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <g fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 17v5"/>
+        <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
+      </g>
+    </symbol>
+
+    <symbol id="i-rocket" viewBox="0 0 16 16">
+      <path d="M8 1.4c2.3 1.3 3.6 3.5 3.6 6v3.2l-1.9-1.1H6.3L4.4 10.6V7.4c0-2.5 1.3-4.7 3.6-6z" fill="#cfd8e8" stroke="#7b8496" stroke-width="0.9"/>
+      <circle cx="8" cy="5.6" r="1.15" fill="#7aa7e8"/>
+      <path d="M4.6 8.4L3 11.4l2.4-.8z" fill="#e05252"/>
+      <path d="M11.4 8.4L13 11.4l-2.4-.8z" fill="#e05252"/>
+      <path d="M8 12l1.1 1.9L8 15.5l-1.1-1.6z" fill="#f59e0b"/>
+      <path d="M8 13.1l.5.9-.5.8-.5-.8z" fill="#ef4444"/>
+    </symbol>
+    <symbol id="i-flask" viewBox="0 0 16 16">
+      <path d="M6 1.8h4v1.3l-.8.6v2.9l2.7 5.1a1 1 0 0 1-.9 1.5H5a1 1 0 0 1-.9-1.5l2.7-5.1V3.7L6 3.1z" fill="#e3f3fd" stroke="#7aa7e8" stroke-width="0.7" stroke-linejoin="round"/>
+      <path d="M4.9 9.4h6.2l1.7 3.2a.5.5 0 0 1-.4.8H3.6a.5.5 0 0 1-.4-.8z" fill="#34c759"/>
+      <path d="M6.2 1.8h3.6" stroke="#7aa7e8" stroke-width="1" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-memo" viewBox="0 0 16 16">
+      <rect x="3.2" y="2" width="8.4" height="11" rx="1.2" fill="#ffffff" stroke="#8b93a5" stroke-width="0.9"/>
+      <path d="M5 4.8h4.8M5 7h4.8M5 9.2h3" stroke="#9aa1b0" stroke-width="0.9" stroke-linecap="round"/>
+      <path d="M10.6 9.4l3.1-3.1.9 1-3 3.1-1.4.4z" fill="#f5b942" stroke="#c98b2c" stroke-width="0.5" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 16 16">
+      <path d="M5 7.2V5.3a3 3 0 0 1 6 0v1.9" fill="none" stroke="#8b93a5" stroke-width="1.3" stroke-linecap="round"/>
+      <rect x="3.3" y="7" width="9.4" height="6.8" rx="1.6" fill="#f5b942" stroke="#c98b2c" stroke-width="0.6"/>
+      <circle cx="8" cy="10.1" r="1.1" fill="#7a5a12"/>
+      <rect x="7.4" y="10.6" width="1.2" height="1.8" rx="0.5" fill="#7a5a12"/>
+    </symbol>
+    <symbol id="i-package" viewBox="0 0 16 16">
+      <path d="M2.6 5.1L8 2.1l5.4 3v5.8L8 13.9l-5.4-3z" fill="#d9a771" stroke="#a97a48" stroke-width="0.7" stroke-linejoin="round"/>
+      <path d="M2.6 5.1L8 8.1l5.4-3" fill="none" stroke="#a97a48" stroke-width="0.7" stroke-linejoin="round"/>
+      <path d="M8 8.1v5.7" stroke="#a97a48" stroke-width="0.7"/>
+      <path d="M5.3 3.6L10.7 6.6l1.2-.6-5.4-3z" fill="#f2d3a7"/>
+    </symbol>
+    <symbol id="i-palette" viewBox="0 0 16 16">
+      <path d="M8 1.8c3.5 0 6.3 2.4 6.3 5.3 0 1.9-1.4 3-2.9 3H10c-.8 0-1.3.6-1.3 1.2 0 .5.2.7.4 1 .2.4.3.7.3 1.1 0 .7-.7 1-1.9 1-3.4 0-6.2-2.9-6.2-6.4S4.5 1.8 8 1.8z" fill="#f0c8de" stroke="#d18bb4" stroke-width="0.7"/>
+      <circle cx="5.1" cy="6.2" r="1" fill="#e05252"/>
+      <circle cx="8" cy="4.3" r="1" fill="#f5b942"/>
+      <circle cx="10.9" cy="6.2" r="1" fill="#4a90e2"/>
+      <circle cx="10.2" cy="9.1" r="1" fill="#34c759"/>
+    </symbol>
+    <symbol id="i-books" viewBox="0 0 16 16">
+      <rect x="2" y="10.6" width="12" height="2.9" rx="0.7" fill="#4a90e2"/>
+      <rect x="2.5" y="7.4" width="11.3" height="2.9" rx="0.7" fill="#e85d5d"/>
+      <rect x="3.1" y="4.2" width="10" height="2.9" rx="0.7" fill="#f5b942"/>
+      <path d="M4.6 4.2v2.9M11.5 7.4v2.9M4.2 10.6v2.9" stroke="#ffffff" stroke-width="0.7" opacity="0.7"/>
+    </symbol>
+  </defs>
+
+  <rect width="230" height="460" fill="#f6f6f8"/>
+
+  <!-- card: 44px rail on the left, terminal slice on the right -->
+  <rect x="10" y="10" width="210" height="440" rx="12" fill="#ffffff" stroke="#e1e1e6"/>
+  <g clip-path="url(#card)">
+    <rect x="10" y="10" width="44" height="440" fill="#f2f2f5"/>
+    <line x1="54" y1="10" x2="54" y2="450" stroke="#e1e1e6" stroke-width="1"/>
+
+    <!-- active pin -->
+    <rect x="21" y="24" width="22" height="22" rx="6" fill="#efe6fc"/>
+    <use xlink:href="#i-pin" x="24" y="27" width="16" height="16"/>
+
+    <!-- group 1 (expanded) -->
+    <use xlink:href="#i-folder-open" x="24" y="66" width="16" height="16"/>
+    <use xlink:href="#i-rocket" x="24" y="92" width="16" height="16"/>
+    <rect x="10" y="87" width="2" height="26" rx="1" fill="#8b5cf6"/>
+    <use xlink:href="#i-flask" x="24" y="118" width="16" height="16"/>
+    <use xlink:href="#i-memo" x="24" y="144" width="16" height="16"/>
+
+    <!-- group 2 (expanded) -->
+    <use xlink:href="#i-folder-open" x="24" y="178" width="16" height="16"/>
+    <use xlink:href="#i-lock" x="24" y="204" width="16" height="16"/>
+    <use xlink:href="#i-package" x="24" y="230" width="16" height="16"/>
+
+    <!-- group 3 (expanded) -->
+    <use xlink:href="#i-folder-open" x="24" y="264" width="16" height="16"/>
+    <use xlink:href="#i-palette" x="24" y="290" width="16" height="16"/>
+    <use xlink:href="#i-books" x="24" y="316" width="16" height="16"/>
+
+    <!-- group 4 (collapsed, no glyphs) -->
+    <use xlink:href="#i-folder" x="24" y="350" width="16" height="16"/>
+
+    <!-- terminal slice: abstract session -->
+    <rect x="92" y="50" width="108" height="40" rx="10" fill="#ececef"/>
+    <rect x="104" y="64" width="76" height="6" rx="3" fill="#c7c7cc"/>
+    <rect x="104" y="76" width="52" height="6" rx="3" fill="#c7c7cc"/>
+
+    <rect x="78" y="128" width="122" height="6" rx="3" fill="#d8d8dd"/>
+    <rect x="78" y="142" width="96" height="6" rx="3" fill="#d8d8dd"/>
+    <rect x="78" y="156" width="112" height="6" rx="3" fill="#d8d8dd"/>
+
+    <rect x="78" y="192" width="122" height="70" rx="10" fill="#f7f7f9" stroke="#e5e5ea"/>
+    <rect x="90" y="206" width="56" height="6" rx="3" fill="#c7c7cc"/>
+    <rect x="90" y="220" width="98" height="6" rx="3" fill="#d8d8dd"/>
+    <rect x="90" y="234" width="74" height="6" rx="3" fill="#d8d8dd"/>
+
+    <rect x="78" y="288" width="122" height="6" rx="3" fill="#d8d8dd"/>
+    <rect x="78" y="302" width="88" height="6" rx="3" fill="#d8d8dd"/>
+  </g>
+</svg>

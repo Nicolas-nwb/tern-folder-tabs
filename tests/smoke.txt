@@ -1,0 +1,13 @@
+# smoke: the sidebar panel mounts, renders folder/tab rows, and reacts to clicks
+ready
+wait 100
+click .ft-head
+wait 100
+click .ft-head
+wait 100
+click .ft-row
+wait 100
+plugins run plugin.folder-tabs.toggle
+wait 100
+plugins run plugin.folder-tabs.toggle
+wait 100

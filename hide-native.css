@@ -1,0 +1,17 @@
+/* folder-tabs: hide the native vertical tab list so the plugin panel replaces it.
+   `folder-tabs.toggle` installs a later override sheet to bring the list back. */
+#sidebar .tn-vt {
+	display: none;
+}
+
+/* Keep the panel above the sidebar's other children. */
+#sidebar .plugin-mount[data-slot="sidebar.panel"] {
+	order: -1;
+}
+
+/* Wider grab area for the native sidebar resize edge (7px is hard to catch). */
+#sidebar .tn-vt-grip {
+	width: 12px;
+	right: -6px;
+	cursor: col-resize;
+}

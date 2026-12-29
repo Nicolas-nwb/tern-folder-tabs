@@ -1,0 +1,167 @@
+/* folder-tabs: styles confined to the mounted sidebar panel. */
+:scope {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-height: 0;
+	order: -1;
+}
+
+.ft-root {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+	scrollbar-width: none;
+	padding: 2px 0;
+}
+
+.ft-top {
+	display: flex;
+	justify-content: flex-end;
+	padding: 0 2px 2px;
+}
+
+.ft-pin {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	border-radius: 6px;
+	color: var(--t3);
+	background: transparent;
+	cursor: pointer;
+}
+
+.ft-pin:hover {
+	background: var(--fill-2);
+	color: var(--t1);
+}
+
+.ft-pin.on {
+	color: var(--accent);
+	background: var(--fill-2);
+}
+
+.ft-head {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 8px 4px;
+	margin-top: 6px;
+	border-radius: 6px;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0;
+	color: var(--t2);
+	cursor: pointer;
+	user-select: none;
+}
+
+.ft-ico {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	width: 16px;
+	height: 16px;
+	font-size: 14px;
+	line-height: 1;
+	color: var(--t3);
+}
+
+.ft-head .ft-folder {
+	color: var(--t2);
+}
+
+.ft-head:hover .ft-folder {
+	color: var(--t1);
+}
+
+.ft-head:hover {
+	color: var(--t1);
+	background: var(--fill-2);
+}
+
+.ft-label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ft-count {
+	margin-left: auto;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+	color: var(--t4);
+}
+
+.ft-row {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 8px 5px 10px;
+	border-radius: 6px;
+	cursor: pointer;
+	color: var(--t2);
+	user-select: none;
+}
+
+.ft-body {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.ft-row.on .ft-prog {
+	color: var(--accent);
+}
+
+.ft-glyph {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 1;
+}
+
+.ft-row:hover {
+	background: var(--fill-2);
+	color: var(--t1);
+}
+
+.ft-row.on {
+	background: var(--row-cur, var(--fill-3));
+	color: var(--t1);
+	box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.ft-title {
+	font-size: 13px;
+	line-height: 1.25;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ft-act {
+	font-size: 11px;
+	line-height: 1.2;
+	color: var(--t3);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ft-row.on .ft-act {
+	color: var(--t2);
+}
